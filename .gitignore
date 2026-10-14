@@ -1,0 +1,30 @@
+# Projet Unity dans le dossier EscapeRoomVR
+EscapeRoomVR/[Ll]ibrary/
+EscapeRoomVR/[Tt]emp/
+EscapeRoomVR/[Oo]bj/
+EscapeRoomVR/[Bb]uild/
+EscapeRoomVR/[Bb]uilds/
+EscapeRoomVR/[Ll]ogs/
+EscapeRoomVR/[Uu]ser[Ss]ettings/
+EscapeRoomVR/[Mm]emoryCaptures/
+EscapeRoomVR/[Rr]ecordings/
+
+# Fichiers de Visual Studio, Rider et VS Code
+EscapeRoomVR/.vs/
+EscapeRoomVR/.idea/
+EscapeRoomVR/.vscode/
+EscapeRoomVR/*.csproj
+EscapeRoomVR/*.sln
+EscapeRoomVR/*.suo
+EscapeRoomVR/*.user
+EscapeRoomVR/*.pdb
+EscapeRoomVR/*.VC.db
+
+# Builds (l'APK final ira dans une Release GitHub)
+*.apk
+*.aab
+*.unitypackage
+
+# Fichiers système
+Thumbs.db
+.DS_Store
