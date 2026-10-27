@@ -41,7 +41,7 @@ Stores vénitiens bordeaux (relevés sur les 2 fenêtres du fond), rebord en boi
 
 | Élément | Z début → fin (m) | Bas → haut (m) | Remarque |
 | --- | --- | --- | --- |
-| Tableau blanc | ≈1,96 → 4,40 | 0,65 → 1,83 | Plaque « Nourriture et breuvages sont interdits », distributeur noir |
+| Tableau blanc | ≈1,55 → 4,45 (2,90 de long) | ≈0,87 → 2,05 (1,18 de haut) | Collé à l’écran, bas aligné sur celui de l’écran (photo) ; plaque « Nourriture et breuvages sont interdits » au-dessus, côté écran ; distributeur noir côté portes |
 | Écran de projection (déroulé) | ≈4,50 → 6,33 | ≈0,87 → 2,57 | Boîtier au plafond ; peut afficher consignes et minuteur |
 | Armoire serveur | ≈7,50 → 8,10 (X 14,10 → 14,90) | 0 → 1,90 | Sombre, perforée, avec un tabouret haut |
 
@@ -56,7 +56,9 @@ Stores vénitiens bordeaux (relevés sur les 2 fenêtres du fond), rebord en boi
 
 **7 rangées** de 0,76 m de profondeur, élèves face au tableau. Bord côté fond de chaque rangée : X = 0,94 · 2,44 · 3,94 · 5,44 · 6,94 (D213B) et 10,60 · 12,10 (D213A). Allée centrale de ≈1,12 m avec une goulotte de sol de 0,06 m (Z ≈3,63).
 
-Couleurs : murs beige crème, moquette brun-gris, tables en chêne clair à pieds crème, chaises bordeaux (quelques orange), portes en bois clair, plafond en dalles blanches (≈0,60 × 1,20) avec luminaires fluorescents. Deux projecteurs au plafond, un par partie.
+**Gradins (estimés d'après les photos, non mesurés).** D213A et la zone de la porte de D213B sont à plat. Les 5 rangées de D213B sont sur 4 marches d'≈0,15 m qui montent vers le mur du fond, avec un nez de marche en bois clair. Bord de chaque marche : X = 7,80 (1re marche, rangée 6,94) · 6,28 (rangée 5,44) · 4,78 (rangée 3,94) · 3,28 (rangées 2,44 et 0,94). Le fond est donc ≈0,60 m plus haut que le devant. Les marches s'arrêtent à ≈0,12 m du mur des fenêtres, là où sont les calorifères.
+
+Couleurs : murs beige crème, moquette brun-gris mouchetée, tables en chêne clair à pieds crème, chaises bordeaux, portes en bois clair, plafond en dalles blanches (≈0,60 × 1,20) avec luminaires fluorescents. Deux projecteurs au plafond, un par partie.
 
 ## Choix faits sur les mesures incohérentes
 
@@ -64,6 +66,7 @@ Couleurs : murs beige crème, moquette brun-gris, tables en chêne clair à pied
 | --- | --- | --- |
 | Nombre de fenêtres | 12 comptées, mais 12 × 0,98 + 11 × 0,42 = 16,38 m > 15,00 m | **12 fenêtres de 0,98 m** (compte vérifié sur les photos, largeur mesurée) ; trumeaux ramenés à ≈0,26 m. Le 0,42 a sans doute été pris sur un pilier plus large |
 | Hauteur sous plafond | 2,69 contre 2,83 | 2,69 m |
+| Tableau blanc | Bas à 0,65 m et ≈2,44 m de long, mais sur la photo son bas est aligné sur celui de l’écran | Bas à ≈0,87 m, 2,90 m de long, collé à l’écran |
 | Hauteur des portes | 2,07 contre 1,55 (lecture incomplète) | 2,07 m pour les deux portes |
 | Équipements des portes | Le relevé HTML avait inversé les deux portes | Corrigé d'après les photos (voir tableau du mur des portes) |
 | Position de la cloison | Non mesurée | ≈9,99 m : entre les deux portes, après l'extincteur, sur un trumeau |
