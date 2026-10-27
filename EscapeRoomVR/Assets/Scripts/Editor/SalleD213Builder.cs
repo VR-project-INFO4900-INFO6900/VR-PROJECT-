@@ -61,6 +61,7 @@ public static class SalleD213Builder
 
     const string DossierMateriaux = "Assets/Materials/Salle_D213";
     const string CheminPrefab = "Assets/Prefabs/Salle_D213.prefab";
+    const string CheminMaillages = "Assets/Models/Salle_D213_Maillages.asset";
 
     static readonly Dictionary<string, Material> s_Materiaux = new Dictionary<string, Material>();
 
@@ -108,8 +109,43 @@ public static class SalleD213Builder
             EditorUtility.DisplayDialog("Salle D213", "Aucune Salle_D213 dans la scène. Construis-la d'abord.", "OK");
             return;
         }
+        if (PrefabUtility.IsPartOfPrefabInstance(racine))
+            PrefabUtility.UnpackPrefabInstance(racine, PrefabUnpackMode.Completely, InteractionMode.AutomatedAction);
+        int nbFormes = FigerMaillages(racine);
         PrefabUtility.SaveAsPrefabAssetAndConnect(racine, CheminPrefab, InteractionMode.UserAction);
-        Debug.Log("Prefab enregistré : " + CheminPrefab);
+        Debug.Log("Prefab enregistré : " + CheminPrefab + " (" + nbFormes + " formes dans " + CheminMaillages + ").");
+    }
+
+    // ProBuilder garde ses maillages dans la scène : un prefab glissé dans une autre scène
+    // ou dans un build arriverait sans formes. On copie donc chaque maillage dans un fichier
+    // (une seule copie par taille de boîte) et on retire le composant ProBuilder.
+    // Pour modifier la salle, on la reconstruit avec le menu, puis on réenregistre le prefab.
+    static int FigerMaillages(GameObject racine)
+    {
+        AssetDatabase.DeleteAsset(CheminMaillages);
+        AssetDatabase.CreateAsset(new Mesh { name = "Salle_D213_Maillages" }, CheminMaillages);
+
+        var parTaille = new Dictionary<string, Mesh>();
+        foreach (var pb in racine.GetComponentsInChildren<ProBuilderMesh>(true))
+        {
+            var filtre = pb.GetComponent<MeshFilter>();
+            var collider = pb.GetComponent<MeshCollider>();
+            Vector3 t = filtre.sharedMesh.bounds.size;
+            string cle = t.x.ToString("F3") + "x" + t.y.ToString("F3") + "x" + t.z.ToString("F3");
+            if (!parTaille.TryGetValue(cle, out var maillage))
+            {
+                maillage = Object.Instantiate(filtre.sharedMesh);
+                maillage.name = "Boite_" + cle;
+                AssetDatabase.AddObjectToAsset(maillage, CheminMaillages);
+                parTaille[cle] = maillage;
+            }
+            Object.DestroyImmediate(pb);
+            filtre.sharedMesh = maillage;
+            if (collider != null)
+                collider.sharedMesh = maillage;
+        }
+        AssetDatabase.SaveAssets();
+        return parTaille.Count;
     }
 
     // Objets de démonstration du modèle VR qui encombrent la salle. On les désactive
