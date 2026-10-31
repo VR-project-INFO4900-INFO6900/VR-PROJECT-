@@ -28,3 +28,4 @@ EscapeRoomVR/*.VC.db
 # Fichiers système
 Thumbs.db
 .DS_Store
+/EscapeRoomVR/.utmp
