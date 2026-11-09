@@ -6,3 +6,4 @@ Tout asset externe (modèle 3D, texture, son, police, script) est noté ici au m
 | --- | --- | --- | --- | --- | --- |
 | VR Template Assets | Unity Technologies | Fourni avec Unity (modèle de projet VR) | Unity Hub > Nouveau projet > VR | Base du projet (XR Origin, matériaux, prefabs du modèle VR) | Projet de base |
 | Modèle USB Stick | Grab3D | Licence à vérifier sur la page du modèle | https://grab3d.com/models/electronics/usb-stick/ | Objet 'Cle' dans la scène 'Test_Mariama' | Mariama |
+| Son d'ambiance D213 (néons et ventilation) | Créé pour le projet : généré par un script Python (bourdonnement 120 Hz et bruit filtré) | Création originale, pas de licence externe | — | `Assets/Audio/D213_Ambiance_Neons_Ventilation.wav`, son 3D en boucle dans la salle | Mamadou |
