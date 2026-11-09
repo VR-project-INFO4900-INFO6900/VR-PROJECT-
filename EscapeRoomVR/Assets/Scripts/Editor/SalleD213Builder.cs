@@ -72,7 +72,11 @@ public static class SalleD213Builder
         if (existant != null)
         {
             if (!EditorUtility.DisplayDialog("Salle D213",
-                    "Une Salle_D213 existe déjà dans la scène. La remplacer ?", "Remplacer", "Annuler"))
+                    "Une Salle_D213 existe déjà dans la scène. La remplacer ?\n\n" +
+                    "Attention : reconstruire donne de nouveaux identifiants à tous les objets. Ce qui a été " +
+                    "ajouté à la salle dans d'autres scènes (zone de téléportation, objets rangés dedans) sera perdu. " +
+                    "Pour un petit changement, utiliser plutôt « Mettre à jour le prefab (sans reconstruire) ».",
+                    "Remplacer", "Annuler"))
                 return;
             Undo.DestroyObjectImmediate(existant);
         }
@@ -92,7 +96,7 @@ public static class SalleD213Builder
         ConstruireMobilier(Enfant(racine, "Mobilier"));
         ConstruireElectricite(Enfant(racine, "Prises_Cables"));
         ConstruireInteractifs(Enfant(racine, "Interactifs"));
-        ConstruireEclairage(Enfant(racine, "Eclairage"));
+        AppliquerAmeliorations(racine);
 
         Selection.activeGameObject = racine;
         VueDeDessus();
@@ -136,6 +140,7 @@ public static class SalleD213Builder
             {
                 maillage = Object.Instantiate(filtre.sharedMesh);
                 maillage.name = "Boite_" + cle;
+                Unwrapping.GenerateSecondaryUVSet(maillage);
                 AssetDatabase.AddObjectToAsset(maillage, CheminMaillages);
                 parTaille[cle] = maillage;
             }
@@ -408,24 +413,245 @@ public static class SalleD213Builder
         Boite(p, "UC_Prof", V(13.40f, 0.83f, 7.36f), V(13.75f, 0.93f, 7.69f), "Interactif", false);
     }
 
-    // Lumières des luminaires. Mode Mixte : éclairent tout de suite, et serviront au
-    // précalcul de l'éclairage (Window > Rendering > Lighting > Generate Lighting).
-    static void ConstruireEclairage(GameObject p)
+    // ---------------------------------------------------------------------------------
+    // Jalon 3 : éclairage précalculé, emplacements des énigmes, aide au tableau, son.
+    // Tout ce qui suit modifie la salle SANS la reconstruire : les objets existants gardent
+    // leurs identifiants, donc les ajouts faits dans la scène principale restent en place.
+    // ---------------------------------------------------------------------------------
+
+    const string CheminSon = "Assets/Audio/D213_Ambiance_Neons_Ventilation.wav";
+    const string CheminReglagesEclairage = "Assets/Scenes/Eclairage_D213.lighting";
+    const string SceneTest = "Assets/Scenes/Test_Mamadou.unity";
+
+    [MenuItem("Outils/Salle D213/Mettre à jour le prefab (sans reconstruire)")]
+    public static void MettreAJourPrefab()
     {
-        foreach (float x in new[] { 2.5f, 7.0f, 12.0f })
-            foreach (float z in new[] { 2.3f, 6.0f })
+        PreparerMateriaux();
+        AjouterUV2AuxMaillages();
+        var racine = PrefabUtility.LoadPrefabContents(CheminPrefab);
+        AppliquerAmeliorations(racine);
+        PrefabUtility.SaveAsPrefabAsset(racine, CheminPrefab);
+        PrefabUtility.UnloadPrefabContents(racine);
+        Debug.Log("Prefab Salle_D213 mis à jour sans reconstruction.");
+    }
+
+    // Peut être appliqué plusieurs fois : chaque élément est créé s'il manque, sinon réglé.
+    static void AppliquerAmeliorations(GameObject racine)
+    {
+        var t = racine.transform;
+
+        // Emplacements des objets des énigmes (objets vides). Leur axe bleu (Z) indique
+        // le côté d'où le joueur utilise l'objet.
+        var emplacements = Trouver(Trouver(t, "Interactifs"), "Emplacements");
+        Placer(emplacements, "EmplacementTiroir", new Vector3(13.30f, 0f, 6.30f), 90f);    // caisson, devant tourné vers le prof
+        Placer(emplacements, "EmplacementUSB", new Vector3(13.75f, 0.88f, 7.52f), 90f);    // face avant de l'UC du prof
+        Placer(emplacements, "EmplacementPave", new Vector3(13.62f, 1.24f, MurAvance_Z), 0f); // à côté de la porte de sortie
+
+        // Aide de l'énigme 3 écrite au feutre sur le tableau blanc.
+        var tableau = t.Find("Mur_Tableau_Equipements/Tableau_Blanc");
+        if (tableau != null)
+            Texte(tableau, "128   64   32   16   8   4   2   1", 2.5f, 0.32f,
+                new Vector3(0, 0.28f, 0), new Color(0.12f, 0.23f, 0.54f), "Aide_Binaire");
+
+        ReglerEclairage(Trouver(t, "Eclairage"));
+        ReglerSondes(Trouver(t, "Sondes_Lumiere"));
+        ReglerSons(Trouver(t, "Sons"));
+
+        foreach (var r in racine.GetComponentsInChildren<MeshRenderer>(true))
+            ReglerGI(r);
+    }
+
+    // Une lumière précalculée (Baked) par luminaire : elle ne coûte rien sur le casque et
+    // fonctionne même si les lumières secondaires sont désactivées dans les réglages URP.
+    static void ReglerEclairage(Transform p)
+    {
+        for (int i = p.childCount - 1; i >= 0; i--)
+            Object.DestroyImmediate(p.GetChild(i).gameObject);
+        foreach (float x in LampesX)
+            foreach (float z in LampesZ)
             {
-                var go = new GameObject("Lumiere_Plafond");
-                go.transform.SetParent(p.transform, false);
-                go.transform.localPosition = new Vector3(x, Hauteur - 0.15f, z);
+                var go = new GameObject("Lumiere_Luminaire");
+                go.transform.SetParent(p, false);
+                go.transform.localPosition = new Vector3(x, Hauteur - 0.55f, z);
                 var l = go.AddComponent<Light>();
                 l.type = LightType.Point;
-                l.range = 6.5f;
-                l.intensity = 2.2f;
+                l.range = 6f;
+                l.intensity = 0.9f;
                 l.color = new Color(1f, 0.97f, 0.92f);
-                l.shadows = LightShadows.None;
-                l.lightmapBakeType = LightmapBakeType.Mixed;
+                l.shadows = LightShadows.Soft;
+                l.lightmapBakeType = LightmapBakeType.Baked;
             }
+    }
+
+    // Sondes de lumière : elles éclairent les petits objets et les objets qui bougent
+    // (clé, mains) avec la lumière précalculée.
+    static void ReglerSondes(Transform p)
+    {
+        var groupe = Composant<LightProbeGroup>(p.gameObject);
+        var positions = new List<Vector3>();
+        for (float x = 0.5f; x < Longueur; x += 1.4f)
+            for (float z = 0.5f; z < Largeur; z += 1.45f)
+                foreach (float y in new[] { 0.4f, 1.2f, 2.2f })
+                    positions.Add(new Vector3(x, Niveau(x) + y, z));
+        groupe.probePositions = positions.ToArray();
+    }
+
+    // Son d'ambiance 3D (néons + ventilation), une source par partie de la salle.
+    static void ReglerSons(Transform p)
+    {
+        var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(CheminSon);
+        foreach (var (nom, x) in new[] { ("Ambiance_D213B", 4.5f), ("Ambiance_D213A", 12.5f) })
+        {
+            var go = Trouver(p, nom).gameObject;
+            go.transform.localPosition = new Vector3(x, Hauteur - 0.30f, Largeur / 2);
+            var a = Composant<AudioSource>(go);
+            a.clip = clip;
+            a.loop = true;
+            a.playOnAwake = true;
+            a.volume = 0.3f;
+            a.spatialBlend = 1f;
+            a.rolloffMode = AudioRolloffMode.Linear;
+            a.minDistance = 3f;
+            a.maxDistance = 15f;
+        }
+    }
+
+    // Grandes surfaces : éclairage précalculé dans les lightmaps.
+    // Petits objets (écrans, claviers, chaises...) : éclairés par les sondes, plus léger.
+    static void ReglerGI(MeshRenderer r)
+    {
+        if (r.GetComponent<TextMeshPro>() != null) return;
+        var filtre = r.GetComponent<MeshFilter>();
+        if (filtre == null || filtre.sharedMesh == null) return;
+        Vector3 taille = Vector3.Scale(filtre.sharedMesh.bounds.size, r.transform.lossyScale);
+        bool grand = Mathf.Max(taille.x, taille.y, taille.z) >= 0.6f;
+        bool statique = GameObjectUtility.GetStaticEditorFlags(r.gameObject) != 0;
+        if (!statique) return; // objets interactifs : on n'y touche pas
+        var flags = StaticEditorFlags.BatchingStatic | StaticEditorFlags.OccluderStatic |
+                    StaticEditorFlags.OccludeeStatic | StaticEditorFlags.ReflectionProbeStatic;
+        if (grand) flags |= StaticEditorFlags.ContributeGI;
+        GameObjectUtility.SetStaticEditorFlags(r.gameObject, flags);
+        r.receiveGI = grand ? ReceiveGI.Lightmaps : ReceiveGI.LightProbes;
+    }
+
+    // Deuxième jeu d'UV (UV2) : sans lui, Unity ne sait pas où ranger l'éclairage précalculé.
+    static void AjouterUV2AuxMaillages()
+    {
+        int n = 0;
+        foreach (var o in AssetDatabase.LoadAllAssetsAtPath(CheminMaillages))
+        {
+            if (o is Mesh m && m.vertexCount > 0 && (m.uv2 == null || m.uv2.Length == 0))
+            {
+                Unwrapping.GenerateSecondaryUVSet(m);
+                EditorUtility.SetDirty(m);
+                n++;
+            }
+        }
+        AssetDatabase.SaveAssets();
+        if (n > 0) Debug.Log("UV2 ajoutées à " + n + " maillages.");
+    }
+
+    // Réglages du précalcul : rapides, et une seule lightmap de 1024 pour toute la salle.
+    static LightingSettings ReglagesEclairage()
+    {
+        var reglages = AssetDatabase.LoadAssetAtPath<LightingSettings>(CheminReglagesEclairage);
+        if (reglages == null)
+        {
+            reglages = new LightingSettings { name = "Eclairage_D213" };
+            AssetDatabase.CreateAsset(reglages, CheminReglagesEclairage);
+        }
+        reglages.bakedGI = true;
+        reglages.realtimeGI = false;
+        reglages.lightmapper = LightingSettings.Lightmapper.ProgressiveGPU;
+        reglages.lightmapResolution = 12f;
+        reglages.lightmapPadding = 2;
+        reglages.lightmapMaxSize = 1024;
+        reglages.directSampleCount = 32;
+        reglages.indirectSampleCount = 256;
+        reglages.environmentSampleCount = 128;
+        reglages.maxBounces = 2;
+        reglages.ao = true;
+        reglages.aoMaxDistance = 0.5f;
+        reglages.mixedBakeMode = MixedLightingMode.IndirectOnly;
+        EditorUtility.SetDirty(reglages);
+        AssetDatabase.SaveAssets();
+        return reglages;
+    }
+
+    [MenuItem("Outils/Salle D213/Précalculer l'éclairage de la scène ouverte")]
+    public static void PrecalculerEclairage()
+    {
+        UnityEditor.Lightmapping.lightingSettings = ReglagesEclairage();
+        UnityEditor.Lightmapping.Bake();
+        UnityEditor.SceneManagement.EditorSceneManager.SaveScene(UnityEngine.SceneManagement.SceneManager.GetActiveScene());
+        Debug.Log("Éclairage précalculé et scène sauvegardée.");
+    }
+
+    // Mode automatique (Unity fermé) : met à jour le prefab, précalcule l'éclairage de
+    // Test_Mamadou et enregistre des captures dans le dossier passé après -captures.
+    public static void Automatique()
+    {
+        MettreAJourPrefab();
+        UnityEditor.SceneManagement.EditorSceneManager.OpenScene(SceneTest);
+        PrecalculerEclairage();
+
+        string dossier = null;
+        var args = System.Environment.GetCommandLineArgs();
+        for (int i = 0; i + 1 < args.Length; i++)
+            if (args[i] == "-captures") dossier = args[i + 1];
+        if (dossier == null) return;
+
+        var racine = GameObject.Find("Salle_D213").transform;
+        Capturer(racine, dossier + "/1_porte_sortie.png", new Vector3(14.2f, 1.6f, 0.9f), new Vector3(-1f, -0.12f, 0.55f));
+        Capturer(racine, dossier + "/2_fond_vers_tableau.png", new Vector3(0.6f, 2.2f, 1.0f), new Vector3(1f, -0.2f, 0.45f));
+        Capturer(racine, dossier + "/3_tableau.png", new Vector3(11.8f, 1.5f, 3.7f), new Vector3(1f, -0.02f, 0f));
+        Capturer(racine, dossier + "/4_allee_vers_fond.png", new Vector3(11.0f, 1.6f, 3.66f), new Vector3(-1f, -0.12f, 0f));
+    }
+
+    static void Capturer(Transform racine, string chemin, Vector3 oeil, Vector3 direction)
+    {
+        var go = new GameObject("Camera_Capture");
+        var cam = go.AddComponent<Camera>();
+        cam.fieldOfView = 75f;
+        cam.nearClipPlane = 0.05f;
+        go.transform.position = racine.TransformPoint(oeil);
+        go.transform.rotation = Quaternion.LookRotation(racine.TransformDirection(direction));
+        var rt = new RenderTexture(1280, 720, 24);
+        cam.targetTexture = rt;
+        cam.Render();
+        RenderTexture.active = rt;
+        var tex = new Texture2D(1280, 720, TextureFormat.RGB24, false);
+        tex.ReadPixels(new Rect(0, 0, 1280, 720), 0, 0);
+        tex.Apply();
+        System.IO.File.WriteAllBytes(chemin, tex.EncodeToPNG());
+        RenderTexture.active = null;
+        cam.targetTexture = null;
+        Object.DestroyImmediate(rt);
+        Object.DestroyImmediate(tex);
+        Object.DestroyImmediate(go);
+    }
+
+    // Récupère le composant, ou l'ajoute s'il manque (le ?? de C# ne marche pas avec les composants Unity).
+    static T Composant<T>(GameObject go) where T : Component
+    {
+        var c = go.GetComponent<T>();
+        return c != null ? c : go.AddComponent<T>();
+    }
+
+    static Transform Trouver(Transform parent, string nom)
+    {
+        var t = parent.Find(nom);
+        if (t != null) return t;
+        var go = new GameObject(nom);
+        go.transform.SetParent(parent, false);
+        return go.transform;
+    }
+
+    static void Placer(Transform parent, string nom, Vector3 position, float rotationY)
+    {
+        var t = Trouver(parent, nom);
+        t.localPosition = position;
+        t.localRotation = Quaternion.Euler(0, rotationY, 0);
     }
 
     // Table : plateau de 4 cm et deux pieds pleins aux extrémités.
@@ -475,20 +701,23 @@ public static class SalleD213Builder
     }
 
     // Texte TextMeshPro posé sur la face d'un objet du mur du tableau (lisible depuis la salle).
-    static void Texte(Transform support, string contenu, float largeur, float hauteur)
+    // Si le texte existe déjà (même nom), il est seulement mis à jour.
+    static void Texte(Transform support, string contenu, float largeur, float hauteur,
+        Vector3 decalage = default, Color? couleur = null, string nom = "Texte")
     {
-        var go = new GameObject("Texte");
+        var t = support.Find(nom);
+        var go = t != null ? t.gameObject : new GameObject(nom);
         go.transform.SetParent(support, false);
-        go.transform.localPosition = new Vector3(-0.01f, 0, 0);
+        go.transform.localPosition = new Vector3(-0.012f, 0, 0) + decalage;
         go.transform.localRotation = Quaternion.Euler(0, 90, 0);
-        var tmp = go.AddComponent<TextMeshPro>();
+        var tmp = Composant<TextMeshPro>(go);
         tmp.text = contenu;
         tmp.rectTransform.sizeDelta = new Vector2(largeur, hauteur);
         tmp.enableAutoSizing = true;
         tmp.fontSizeMin = 0.1f;
         tmp.fontSizeMax = 1f;
         tmp.alignment = TextAlignmentOptions.Center;
-        tmp.color = new Color(0.95f, 0.92f, 0.85f);
+        tmp.color = couleur ?? new Color(0.95f, 0.92f, 0.85f);
         GameObjectUtility.SetStaticEditorFlags(go, StaticEditorFlags.BatchingStatic);
     }
 
@@ -556,7 +785,7 @@ public static class SalleD213Builder
             { "Porte", "#C88F3E" }, { "Store", "#6E1F2A" }, { "Vitre", "#26323C" },
             { "Calorifere", "#F4F4F2" }, { "Tableau", "#FAFAFA" }, { "Ecran", "#EDEDED" },
             { "Sombre", "#2B2B30" }, { "Cloison", "#B8959A" }, { "Interactif", "#2E9BFF" },
-            { "Chaise", "#7A2232" }, { "Chrome", "#B5B8BC" }, { "Moniteur", "#151518" },
+            { "Chaise", "#7A2232" }, { "Chrome", "#7E8185" }, { "Moniteur", "#151518" },
             { "Lampe", "#FFFFFF" }, { "Grille", "#D9D9D6" }, { "Gris_Clair", "#A9AAA8" },
             { "Prise", "#F0EEE8" }, { "Plaque", "#5A3A26" }, { "Papier", "#FBFBF7" }, { "Avis", "#F2D23C" },
             { "Bois_Nez", "#C4A276" },
