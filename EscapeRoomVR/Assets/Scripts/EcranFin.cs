@@ -1,26 +1,32 @@
+using Unity.XR.CoreUtils;
 using UnityEngine;
 
 // Écrans de fin : victoire ou échec, avec un bouton Recommencer.
-// À placer sur un objet vide "EcransFin" dans la scène EscapeRoom_D213.
-// Quand la partie se termine, le bon panneau apparaît devant le joueur,
-// où qu'il soit dans la salle (et jamais derrière un mur).
+// À placer sur un objet vide "EcranFin" dans la scène EscapeRoom_D213.
+// Les panneaux sont posés à un endroit fixe et dégagé de la salle.
+// À la fin de la partie, le joueur est placé sur "Point De Fin", face aux panneaux :
+// le panneau ne traverse donc jamais un bureau ou un mur.
 public class EcranFin : MonoBehaviour
 {
     [Header("Panneaux (Canvas en World Space)")]
     public GameObject panneauVictoire;
     public GameObject panneauEchec;
 
+    [Header("Fin de partie")]
+    [Tooltip("Objet vide posé au sol dans un endroit dégagé. Sa flèche bleue doit pointer vers les panneaux.")]
+    public Transform pointDeFin;
+
     [Header("Sons (facultatif)")]
     public AudioSource sonVictoire;
     public AudioSource sonEchec;
 
-    [Header("Placement devant le joueur")]
-    public float distance = 1.8f;
-    public float distanceMin = 0.6f;
-    public float decalageHauteur = -0.15f;
-
     void Start()
     {
+        if (panneauVictoire == null || panneauEchec == null)
+        {
+            Debug.LogError("EcranFin : remplis les cases Panneau Victoire et Panneau Echec dans l'Inspector.");
+            return;
+        }
         panneauVictoire.SetActive(false);
         panneauEchec.SetActive(false);
         GameManager.Instance.EtatChange += MettreAJour;
@@ -40,29 +46,36 @@ public class EcranFin : MonoBehaviour
 
     void Afficher(GameObject panneau, AudioSource son)
     {
-        PlacerDevantJoueur(panneau.transform);
+        if (pointDeFin != null) PlacerJoueur();
         panneau.SetActive(true);
         if (son != null) son.Play();
     }
 
-    void PlacerDevantJoueur(Transform panneau)
+    // Déplace le joueur sur le point de fin et le tourne vers les panneaux.
+    void PlacerJoueur()
     {
-        Camera cam = Camera.main;
-        if (cam == null) return;
+        XROrigin origin = FindFirstObjectByType<XROrigin>();
+        if (origin == null || origin.Camera == null) return;
 
-        // Direction du regard, à l'horizontale.
-        Vector3 devant = cam.transform.forward;
-        devant.y = 0f;
-        if (devant.sqrMagnitude < 0.01f) devant = Vector3.forward;
-        devant.Normalize();
+        CharacterController cc = origin.GetComponent<CharacterController>();
+        if (cc != null) cc.enabled = false;
 
-        // Si un mur ou un meuble est plus proche, on rapproche le panneau.
-        float d = distance;
-        if (Physics.Raycast(cam.transform.position, devant, out RaycastHit hit, distance, ~0, QueryTriggerInteraction.Ignore))
-            d = Mathf.Max(distanceMin, hit.distance - 0.1f);
+        // Tourner : le regard prend la direction de la flèche bleue du point.
+        Vector3 regard = origin.Camera.transform.forward;
+        regard.y = 0f;
+        Vector3 cible = pointDeFin.forward;
+        cible.y = 0f;
+        if (regard.sqrMagnitude > 0.001f && cible.sqrMagnitude > 0.001f)
+            origin.RotateAroundCameraUsingOriginUp(Vector3.SignedAngle(regard, cible, Vector3.up));
 
-        panneau.position = cam.transform.position + devant * d + Vector3.up * decalageHauteur;
-        panneau.rotation = Quaternion.LookRotation(devant);
+        // Déplacer : la tête arrive au-dessus du point (la taille réelle du joueur est gardée).
+        Vector3 tete = origin.Camera.transform.position;
+        origin.transform.position += new Vector3(
+            pointDeFin.position.x - tete.x,
+            pointDeFin.position.y - origin.transform.position.y,
+            pointDeFin.position.z - tete.z);
+
+        if (cc != null) cc.enabled = true;
     }
 
     // À relier au bouton "Recommencer" des deux panneaux (On Click).
