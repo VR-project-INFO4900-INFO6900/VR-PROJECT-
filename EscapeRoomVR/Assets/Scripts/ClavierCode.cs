@@ -37,7 +37,8 @@ public class ClavierCode : MonoBehaviour
         if (sonClic != null) sonClic.Play();
 
         if (int.TryParse(codeSaisi, out int code) &&
-            code == GameManager.Instance.codePorte)
+            code == GameManager.Instance.codePorte &&
+            GameManager.Instance.Etat == EtatJeu.Enigme3) // #2 : refusé avant l'énigme 3
         {
             affichage.color = Color.green;
             sonValide.Play();

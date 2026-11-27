@@ -505,6 +505,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 150053527725576557, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 150053527725576557, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 150053527725576557, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 150053527725576557, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 407097975876027008, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
       propertyPath: m_LocalScale.x
       value: 0.35463375
@@ -553,9 +569,41 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 3409026080659248963, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3409026080659248963, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3409026080659248963, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3409026080659248963, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5594682291134314615, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
       propertyPath: m_Name
       value: ClavierCode
+      objectReference: {fileID: 0}
+    - target: {fileID: 7337966987640184634, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 7337966987640184634, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 7337966987640184634, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 7337966987640184634, guid: 3d418680bb90eba4f939be6b872f8ba4, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
@@ -800,15 +848,15 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 3692919502649968422, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.476
+      value: 13.433
       objectReference: {fileID: 0}
     - target: {fileID: 3692919502649968422, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.672
+      value: 0.708
       objectReference: {fileID: 0}
     - target: {fileID: 3692919502649968422, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.243
+      value: 6.209
       objectReference: {fileID: 0}
     - target: {fileID: 3692919502649968422, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
       propertyPath: m_LocalRotation.w
@@ -849,6 +897,12 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 4067931426398412188, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
       insertIndex: -1
       addedObject: {fileID: 1202511977}
+    - targetCorrespondingSourceObject: {fileID: 4067931426398412188, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1202511986}
+    - targetCorrespondingSourceObject: {fileID: 4067931426398412188, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1202511985}
   m_SourcePrefab: {fileID: 100100000, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
 --- !u!1 &583236811
 GameObject:
@@ -2132,6 +2186,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 234277129816673324, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 234277129816673324, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 234277129816673324, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 234277129816673324, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 2243020122175513880, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
@@ -2368,17 +2438,33 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: -23
       objectReference: {fileID: 0}
+    - target: {fileID: 6844062653340138779, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844062653340138779, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844062653340138779, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 6844062653340138779, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 8806329115733545877, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_Name
       value: XR Origin Hands (XR Rig)
       objectReference: {fileID: 0}
     - target: {fileID: 8806329115733545878, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.776
+      value: 13.835
       objectReference: {fileID: 0}
     - target: {fileID: 8806329115733545878, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.008
+      value: -0.115
       objectReference: {fileID: 0}
     - target: {fileID: 8806329115733545878, guid: 77e7c27b2c5525e4aa8cc9f99d654486, type: 3}
       propertyPath: m_LocalPosition.z
@@ -2723,6 +2809,119 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 3692919502649968422, guid: 863ea73c6a343a64a9063d3f9e72f1a5, type: 3}
   m_PrefabInstance: {fileID: 523553034}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &1202511985
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202511972}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3b303599e60802d48b6cdfb17f5e9845, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::IndiceSonore
+  son: {fileID: 8300000, guid: b319a2e4ff8f5d840b82d8635b645d22, type: 3}
+  intervalle: 2.5
+  volume: 0.6
+  porteeMax: 4
+--- !u!82 &1202511986
+AudioSource:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1202511972}
+  m_Enabled: 1
+  serializedVersion: 4
+  OutputAudioMixerGroup: {fileID: 0}
+  m_audioClip: {fileID: 0}
+  m_Resource: {fileID: 0}
+  m_PlayOnAwake: 1
+  m_Volume: 1
+  m_Pitch: 1
+  Loop: 0
+  Mute: 0
+  Spatialize: 0
+  SpatializePostEffects: 0
+  Priority: 128
+  DopplerLevel: 1
+  MinDistance: 1
+  MaxDistance: 500
+  Pan2D: 0
+  rolloffMode: 0
+  BypassEffects: 0
+  BypassListenerEffects: 0
+  BypassReverbZones: 0
+  rolloffCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  panLevelCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  spreadCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  reverbZoneMixCustomCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &1277218459
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -3157,6 +3356,22 @@ PrefabInstance:
       propertyPath: m_Name
       value: PortUSB
       objectReference: {fileID: 0}
+    - target: {fileID: 5145061283057242038, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145061283057242038, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145061283057242038, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5145061283057242038, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 5976178143124354408, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
       propertyPath: m_LocalPosition.x
       value: 13.6835
@@ -3197,11 +3412,37 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 9061001849282159060, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+      propertyPath: affichageBinaire
+      value: 
+      objectReference: {fileID: 1056562768}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 367264471626267185, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 1374608309}
   m_SourcePrefab: {fileID: 100100000, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+--- !u!1 &1374608308 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 367264471626267185, guid: b662b0655d3411146adea8ce5ac4ff47, type: 3}
+  m_PrefabInstance: {fileID: 1374608307}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1374608309
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1374608308}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 60ce40eadf25a7c48a7e523e4cb2be82, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::DetecteurUSB
+  cleUSB: {fileID: 1202511972}
+  port: {fileID: 0}
 --- !u!1 &1424302305
 GameObject:
   m_ObjectHideFlags: 0
@@ -3564,6 +3805,22 @@ PrefabInstance:
     - target: {fileID: 3308763174543469333, guid: 7fbbe795ab8114744aafe5c9460658be, type: 3}
       propertyPath: distanceOuverture
       value: -0.3
+      objectReference: {fileID: 0}
+    - target: {fileID: 5094001694138460107, guid: 7fbbe795ab8114744aafe5c9460658be, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 5094001694138460107, guid: 7fbbe795ab8114744aafe5c9460658be, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 5094001694138460107, guid: 7fbbe795ab8114744aafe5c9460658be, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5094001694138460107, guid: 7fbbe795ab8114744aafe5c9460658be, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 5958856082096610219, guid: 7fbbe795ab8114744aafe5c9460658be, type: 3}
       propertyPath: m_LocalScale.x
@@ -4064,6 +4321,22 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 3159367582566564168, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
+      propertyPath: MaxDistance
+      value: 12
+      objectReference: {fileID: 0}
+    - target: {fileID: 3159367582566564168, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
+      propertyPath: MinDistance
+      value: 0.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3159367582566564168, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
+      propertyPath: DopplerLevel
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 3159367582566564168, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
+      propertyPath: panLevelCustomCurve.m_Curve.Array.data[0].value
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 3633626057929867330, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
       propertyPath: m_Name
       value: cle
@@ -4082,15 +4355,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8658184568385390894, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 13.405
+      value: 0.682
       objectReference: {fileID: 0}
     - target: {fileID: 8658184568385390894, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.856
+      value: 0.617
       objectReference: {fileID: 0}
     - target: {fileID: 8658184568385390894, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
       propertyPath: m_LocalPosition.z
-      value: 6.821
+      value: 4.331
       objectReference: {fileID: 0}
     - target: {fileID: 8658184568385390894, guid: 17eac449c5e8df34d8e751fa8f820e3c, type: 3}
       propertyPath: m_LocalRotation.w
