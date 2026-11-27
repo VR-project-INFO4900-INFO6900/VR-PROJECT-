@@ -404,13 +404,12 @@ public static class SalleD213Builder
 
     static void ConstruireInteractifs(GameObject p)
     {
-        // Blocs à remplacer par les vrais objets (Mariama et Khamad) ; le bleu signale « interactif ».
+        // Le tiroir et le pavé numérique sont les prefabs de Mariama, posés dans la scène
+        // principale (#3 : plus de blocs bleus provisoires ici).
         Boite(p, "Porte_D213A_Sortie", V(PorteA_X0, 0, MurAvance_Z - 0.04f), V(PorteA_X1, HautPorte, MurAvance_Z), "Porte", false);
         Boite(p, "Porte_D213B", V(PorteB_X0, 0, -0.04f), V(PorteB_X1, HautPorte, 0), "Porte", false);
-        Boite(p, "Pave_Numerique", V(13.56f, 1.15f, MurAvance_Z), V(13.68f, 1.33f, MurAvance_Z + 0.03f), "Interactif", false);
-        Boite(p, "Caisson_Tiroir", V(13.10f, 0, 6.05f), V(13.50f, 0.60f, 6.55f), "Interactif", false);
-        // UC du professeur couchée sur le bureau : c'est elle qui recevra la clé USB.
-        Boite(p, "UC_Prof", V(13.40f, 0.83f, 7.36f), V(13.75f, 0.93f, 7.69f), "Interactif", false);
+        // UC du professeur couchée sur le bureau : c'est elle qui reçoit la clé USB.
+        Boite(p, "UC_Prof", V(13.40f, 0.83f, 7.36f), V(13.75f, 0.93f, 7.69f), "Sombre", false);
     }
 
     // ---------------------------------------------------------------------------------
@@ -453,6 +452,17 @@ public static class SalleD213Builder
             Texte(tableau, "128   64   32   16   8   4   2   1", 2.5f, 0.32f,
                 new Vector3(0, 0.28f, 0), new Color(0.12f, 0.23f, 0.54f), "Aide_Binaire");
 
+        // #3 : les blocs bleus provisoires faisaient doublon avec le tiroir et le clavier de
+        // Mariama. On les supprime, et l'UC du prof (où se branche la clé USB) passe en noir.
+        var interactifs = Trouver(t, "Interactifs");
+        foreach (var nom in new[] { "Caisson_Tiroir", "Pave_Numerique" })
+        {
+            var bloc = interactifs.Find(nom);
+            if (bloc != null) Object.DestroyImmediate(bloc.gameObject);
+        }
+        var uc = interactifs.Find("UC_Prof");
+        if (uc != null) uc.GetComponent<MeshRenderer>().sharedMaterial = s_Materiaux["Sombre"];
+
         ReglerEclairage(Trouver(t, "Eclairage"));
         ReglerSondes(Trouver(t, "Sondes_Lumiere"));
         ReglerSons(Trouver(t, "Sons"));
@@ -465,15 +475,18 @@ public static class SalleD213Builder
     // fonctionne même si les lumières secondaires sont désactivées dans les réglages URP.
     static void ReglerEclairage(Transform p)
     {
-        for (int i = p.childCount - 1; i >= 0; i--)
-            Object.DestroyImmediate(p.GetChild(i).gameObject);
+        // Les lumières déjà présentes sont réutilisées (dans l'ordre) au lieu d'être recréées :
+        // elles gardent leurs identifiants, donc les réglages faits dans la scène principale restent.
+        int n = 0;
         foreach (float x in LampesX)
             foreach (float z in LampesZ)
             {
-                var go = new GameObject("Lumiere_Luminaire");
+                var go = n < p.childCount ? p.GetChild(n).gameObject : new GameObject();
+                n++;
+                go.name = "Lumiere_Luminaire";
                 go.transform.SetParent(p, false);
                 go.transform.localPosition = new Vector3(x, Hauteur - 0.55f, z);
-                var l = go.AddComponent<Light>();
+                var l = Composant<Light>(go);
                 l.type = LightType.Point;
                 l.range = 6f;
                 l.intensity = 0.9f;
@@ -481,6 +494,8 @@ public static class SalleD213Builder
                 l.shadows = LightShadows.Soft;
                 l.lightmapBakeType = LightmapBakeType.Baked;
             }
+        for (int i = p.childCount - 1; i >= n; i--)
+            Object.DestroyImmediate(p.GetChild(i).gameObject);
     }
 
     // Sondes de lumière : elles éclairent les petits objets et les objets qui bougent
