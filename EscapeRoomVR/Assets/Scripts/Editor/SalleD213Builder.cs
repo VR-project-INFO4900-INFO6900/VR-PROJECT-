@@ -419,6 +419,7 @@ public static class SalleD213Builder
     // ---------------------------------------------------------------------------------
 
     const string CheminSon = "Assets/Audio/D213_Ambiance_Neons_Ventilation.wav";
+    const string CheminSonPorte = "Assets/Audio/D213_Porte_Ouverture.wav";
     const string CheminReglagesEclairage = "Assets/Scenes/Eclairage_D213.lighting";
     const string SceneTest = "Assets/Scenes/Test_Mamadou.unity";
 
@@ -462,6 +463,8 @@ public static class SalleD213Builder
         }
         var uc = interactifs.Find("UC_Prof");
         if (uc != null) uc.GetComponent<MeshRenderer>().sharedMaterial = s_Materiaux["Sombre"];
+
+        ReglerPorteSortie(interactifs.Find("Porte_D213A_Sortie"));
 
         ReglerEclairage(Trouver(t, "Eclairage"));
         ReglerSondes(Trouver(t, "Sondes_Lumiere"));
@@ -509,6 +512,24 @@ public static class SalleD213Builder
                 foreach (float y in new[] { 0.4f, 1.2f, 2.2f })
                     positions.Add(new Vector3(x, Niveau(x) + y, z));
         groupe.probePositions = positions.ToArray();
+    }
+
+    // #7 : la porte de sortie s'ouvre à la victoire (script PorteSortie) avec un son 3D.
+    static void ReglerPorteSortie(Transform porte)
+    {
+        if (porte == null) { Debug.LogWarning("Porte_D213A_Sortie introuvable dans le prefab."); return; }
+        var go = porte.gameObject;
+        var a = Composant<AudioSource>(go);
+        a.clip = AssetDatabase.LoadAssetAtPath<AudioClip>(CheminSonPorte);
+        a.playOnAwake = false;
+        a.loop = false;
+        a.volume = 0.9f;
+        a.spatialBlend = 1f;
+        a.rolloffMode = AudioRolloffMode.Logarithmic;
+        a.minDistance = 1f;
+        a.maxDistance = 20f;
+        a.dopplerLevel = 0f;
+        Composant<PorteSortie>(go).son = a;
     }
 
     // Son d'ambiance 3D (néons + ventilation), une source par partie de la salle.
