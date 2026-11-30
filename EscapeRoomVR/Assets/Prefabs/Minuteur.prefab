@@ -52,7 +52,7 @@ MonoBehaviour:
   couleurNormale: {r: 1, g: 1, b: 1, a: 1}
   couleurOrange: {r: 1, g: 0.65, b: 0.1, a: 1}
   couleurRouge: {r: 1, g: 0.25, b: 0.2, a: 1}
-  suivreLeRegard: 1
+  suivreLeRegard: 0
   distance: 1.6
   angleSousLeRegard: 25
   angleAvantDeBouger: 30

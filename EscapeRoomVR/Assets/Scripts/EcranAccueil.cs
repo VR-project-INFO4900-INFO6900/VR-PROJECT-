@@ -2,7 +2,9 @@ using TMPro;
 using UnityEngine;
 
 // Écran d'accueil (Jalon 3, Youssef) : consignes + bouton Commencer.
-// Au lancement, il se place devant le joueur à hauteur des yeux. Le bouton appelle
+// #10 (interface immersive) : par défaut l'écran reste là où il est posé dans la scène,
+// fixé au mur (sur le tableau blanc, visible depuis la porte). Cocher « Suivre Le Joueur »
+// pour revenir à l'ancien comportement (écran placé devant les yeux au lancement). Le bouton appelle
 // GameManager.Instance.DemarrerPartie(), puis l'écran se cache dès que la partie démarre
 // (il réapparaît seulement si l'état revient à Accueil, par exemple après Recommencer).
 //
@@ -19,6 +21,10 @@ public class EcranAccueil : MonoBehaviour
     public AudioSource sonClic;
 
     [Header("Placement (confort)")]
+    [Tooltip("Décoché (#10) : l'écran reste fixé au mur, là où il est posé dans la scène. " +
+             "Coché : il se place devant les yeux du joueur au lancement.")]
+    public bool suivreLeJoueur = false;
+
     [Tooltip("Distance devant les yeux du joueur, en mètres. 1,5 à 2 m reste confortable à lire.")]
     public float distance = 1.8f;
 
@@ -55,7 +61,7 @@ public class EcranAccueil : MonoBehaviour
 
         gm.EtatChange += SurEtatChange;
         panneau.SetActive(gm.Etat == EtatJeu.Accueil);
-        PlacerDevantLeJoueur();
+        if (suivreLeJoueur) PlacerDevantLeJoueur();
     }
 
     void OnDestroy()
@@ -66,7 +72,7 @@ public class EcranAccueil : MonoBehaviour
 
     void LateUpdate()
     {
-        if (Time.timeSinceLevelLoad < dureeRecalage)
+        if (suivreLeJoueur && Time.timeSinceLevelLoad < dureeRecalage)
             PlacerDevantLeJoueur();
     }
 
@@ -100,7 +106,7 @@ public class EcranAccueil : MonoBehaviour
     {
         bool accueil = etat == EtatJeu.Accueil;
         panneau.SetActive(accueil);
-        if (accueil) PlacerDevantLeJoueur();
+        if (accueil && suivreLeJoueur) PlacerDevantLeJoueur();
     }
 
     [ContextMenu("Test : Commencer")]
