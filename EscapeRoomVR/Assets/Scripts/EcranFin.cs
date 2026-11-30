@@ -46,7 +46,10 @@ public class EcranFin : MonoBehaviour
 
     void Afficher(GameObject panneau, AudioSource son)
     {
-        if (pointDeFin != null) PlacerJoueur();
+        // Victoire avec une salle de fin : le joueur y entre lui-même par la porte ouverte
+        // (SalleFin le place automatiquement s'il tarde). Sinon : placé sur le point de fin.
+        bool salleDeFin = panneau == panneauVictoire && SalleFin.Instance != null;
+        if (pointDeFin != null && !salleDeFin) PlacerJoueur();
         panneau.SetActive(true);
         if (son != null) son.Play();
     }
