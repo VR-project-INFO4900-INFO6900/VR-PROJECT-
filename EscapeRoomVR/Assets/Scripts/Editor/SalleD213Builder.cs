@@ -4,6 +4,7 @@ using UnityEditor;
 using UnityEngine;
 using UnityEngine.ProBuilder;
 using UnityEngine.Rendering;
+using UnityEngine.XR.Interaction.Toolkit.Locomotion.Teleportation;
 
 // Construit le greybox de la salle D213 (D213A + D213B) avec ProBuilder.
 // Menu : Outils > Salle D213 > Construire dans la scène ouverte.
@@ -465,6 +466,7 @@ public static class SalleD213Builder
         if (uc != null) uc.GetComponent<MeshRenderer>().sharedMaterial = s_Materiaux["Sombre"];
 
         ReglerPorteSortie(interactifs.Find("Porte_D213A_Sortie"));
+        ReglerMarchesTeleportables(Trouver(t, "Structure"));
 
         ReglerEclairage(Trouver(t, "Eclairage"));
         ReglerSondes(Trouver(t, "Sondes_Lumiere"));
@@ -512,6 +514,32 @@ public static class SalleD213Builder
                 foreach (float y in new[] { 0.4f, 1.2f, 2.2f })
                     positions.Add(new Vector3(x, Niveau(x) + y, z));
         groupe.probePositions = positions.ToArray();
+    }
+
+    // #4 : on peut se téléporter sur les gradins. Chaque marche et chaque nez de marche reçoit
+    // un Box Collider (à la taille du cube) et une Teleportation Area. Le Mesh Collider des
+    // marches est retiré : le Box Collider a la même forme et coûte moins cher sur le casque.
+    static void ReglerMarchesTeleportables(Transform structure)
+    {
+        int n = 0;
+        for (int k = 1; k <= BordsMarches.Length; k++)
+            foreach (var nom in new[] { "Gradin_" + k, "Nez_Marche_" + k })
+            {
+                var marche = structure.Find(nom);
+                if (marche == null) { Debug.LogWarning(nom + " introuvable dans Salle_D213 > Structure."); continue; }
+                var go = marche.gameObject;
+                var maillage = go.GetComponent<MeshCollider>();
+                if (maillage != null) Object.DestroyImmediate(maillage);
+                var boite = Composant<BoxCollider>(go);
+                var mesh = go.GetComponent<MeshFilter>().sharedMesh;
+                boite.center = mesh.bounds.center;
+                boite.size = mesh.bounds.size;
+                var zone = Composant<TeleportationArea>(go);
+                zone.colliders.Clear();
+                zone.colliders.Add(boite);
+                n++;
+            }
+        Debug.Log("#4 : " + n + " marches téléportables (Box Collider + Teleportation Area).");
     }
 
     // #7 : la porte de sortie s'ouvre à la victoire (script PorteSortie) avec un son 3D.
