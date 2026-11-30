@@ -2,7 +2,9 @@ using TMPro;
 using UnityEngine;
 
 // Écran d'accueil (Jalon 3, Youssef) : consignes + bouton Commencer.
-// Il reste fixé sur un mur, là où il est placé dans la scène (case Suivre Le Joueur décochée). Le bouton appelle
+// #10 (interface immersive) : par défaut l'écran reste là où il est posé dans la scène,
+// fixé au mur (sur le tableau blanc, visible depuis la porte). Cocher « Suivre Le Joueur »
+// pour revenir à l'ancien comportement (écran placé devant les yeux au lancement). Le bouton appelle
 // GameManager.Instance.DemarrerPartie(), puis l'écran se cache dès que la partie démarre
 // (il réapparaît seulement si l'état revient à Accueil, par exemple après Recommencer).
 //
@@ -19,8 +21,8 @@ public class EcranAccueil : MonoBehaviour
     public AudioSource sonClic;
 
     [Header("Placement (confort)")]
-    [Tooltip("Décoché (choix de l'équipe) : l'écran reste fixé là où il est placé dans la scène, sur un mur. " +
-             "Coché : il se place devant le joueur au lancement.")]
+    [Tooltip("Décoché (#10) : l'écran reste fixé au mur, là où il est posé dans la scène. " +
+             "Coché : il se place devant les yeux du joueur au lancement.")]
     public bool suivreLeJoueur = false;
 
     [Tooltip("Distance devant les yeux du joueur, en mètres. 1,5 à 2 m reste confortable à lire.")]
