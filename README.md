@@ -62,7 +62,7 @@ Les énigmes doivent être faites **dans l'ordre** : un code tapé trop tôt est
 3. Dans **Scene List**, seule `Scenes/EscapeRoom_D213` doit être cochée (position 0).
 4. **Run Device** : choisir le Quest 3, puis **Build And Run**.
 
-APK déjà construit : voir la page **Releases** du dépôt _(à ajouter)_.
+APK et vidéo de démonstration (1 min 35, filmée dans le Meta Quest 3) : [Release v1.0](https://github.com/VR-project-INFO4900-INFO6900/VR-PROJECT-/releases/tag/v1.0).
 Installation manuelle : `adb install -r EscapeRoomVR.apk`, puis dans le casque : Bibliothèque > Sources inconnues.
 
 ## Jouer
